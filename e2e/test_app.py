@@ -27,3 +27,10 @@ def test_servings_label(page: Page):
 def test_load_meal_button(page: Page):
     page.goto('http://localhost:5173/')
     expect(page.get_by_role('button', name='Load Meal')).to_be_visible()
+
+
+def test_name_input(page: Page):
+    page.goto('http://localhost:5173/')
+    name_input = page.get_by_role("textbox", name="Your name", exact=True).first
+    expect(name_input).to_be_visible()
+    name_input.fill("Eddy")
