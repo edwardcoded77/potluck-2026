@@ -19,7 +19,7 @@ import './App.css'
 
     // fetch meal records
     const loadMeals = async () => {
-    const { data, error, reload } = await supabase.from("meals").select()
+    const { data, error } = await supabase.from("meals").select()
     
     if (error) {
       console.log(error.message)
@@ -54,6 +54,7 @@ import './App.css'
         setFormError('')  
         console.log(result.data)
         form.reset()
+        await loadMeals()
       }
 
 
@@ -77,7 +78,7 @@ import './App.css'
         console.log(result.error.message)
         return
       }
-      await reload()
+      await loadMeals()
 
       }
 
@@ -161,7 +162,7 @@ import './App.css'
         console.log(result.error.message)
         return 
       }
-        reload()
+        await loadMeals()
     }
 
   
@@ -209,7 +210,7 @@ import './App.css'
         setFormError('')  
         console.log(result.data)
         form.reset()
-       
+        await loadDrinks()
   }
 
 
@@ -221,7 +222,7 @@ import './App.css'
         console.log(result.error.message)
         return 
       }
-        reload()
+        await loadDrinks()
     }
 
 
